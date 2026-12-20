@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal input: practice-data.csv, 160 records","All 9 team figures (target, actual, cost x 3 teams) on the Dashboard equal the independent totals",9 of 9 match,PASS,Validation!A12:F21; Dashboard!B11:H15
+T02,Missing or empty input (SYNTHETIC empty block),"Totals 0 and Attainment % = n/a, no error",target=0; actual=0; attainment=n/a,PASS,Test_Empty sheet
+T03,"Constraint violation (SYNTHETIC rows: unknown team, negative cost, text, bad date, blank)",5 of 6 rows flagged CHECK; reconciliation difference <> 0 exposes the unknown team,5 of 6 flagged; target difference = -90,PASS,"Test_Violation sheet, column H and reconciliation rows"
+T04,Pivot vs SUMIFS: team values and grand total,"All 9 pivot-based team figures equal SUMIFS over Data, and the grand total equals SUM of Data","9 of 9 team figures match; grand target diff = 0, actual diff = 0",PASS,Validation!A24:F33; Pivot_Team
+T05,Monthly reconciliation,Sum of the 5 monthly pivot rows equals the grand total (target and actual),target diff = 0; actual diff = 0,PASS,Dashboard!B19:G25; Pivot_Month
